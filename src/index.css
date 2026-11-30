@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Mountains+of+Christmas:wght@400;700&family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-emerald: #065F46;
+  --color-christmas-red: #C41E3A;
+  --color-christmas-green: #165B33;
+  --color-gold: #D4AF37;
+  --color-midnight: #031B14;
+  --color-snow: #F8FAFC;
+  --color-cream: #FFF5E1;
+
+  --font-heading: "Playfair Display", serif;
+  --font-body: "Poppins", sans-serif;
+  --font-christmas: "Mountains of Christmas", cursive;
+  --font-script: "Great Vibes", cursive;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #031B14;
+  color: #F8FAFC;
+  font-family: "Poppins", sans-serif;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background-color: #D4AF37;
+  color: #031B14;
+}
