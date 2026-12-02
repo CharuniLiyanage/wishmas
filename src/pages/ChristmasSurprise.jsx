@@ -101,11 +101,18 @@ export default function ChristmasSurprise() {
   const [shareStatus, setShareStatus] = useState("");
   const [sceneKey, setSceneKey] = useState(0);
 
+  const wishRef = useRef(null);
   const audioRef = useRef(null);
   const revealedRef = useRef(false);
 
   const giftOpened =
     stage === "opening" || stage === "wish";
+
+  useEffect(() => {
+    if (stage === "intro" || stage === "world") {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }, [stage]);
 
   // ================= MUSIC =================
 
@@ -216,6 +223,14 @@ export default function ChristmasSurprise() {
     return () => clearTimeout(timer);
   }, [stage, revealWish]);
 
+  useEffect(() => {
+    if (stage !== "wish") return;
+    const timer = setTimeout(() => {
+      wishRef.current?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    }, 750);
+    return () => clearTimeout(timer);
+  }, [stage]);
+
   // ================= REPLAY =================
 
   const replaySurprise = () => {
@@ -270,7 +285,7 @@ export default function ChristmasSurprise() {
   };
 
   return (
-    <div className="relative min-h-[100svh] overflow-hidden bg-[#07172F] font-body text-white">
+    <div className="relative min-h-[100svh] overflow-x-clip bg-[#07172F] font-body text-white">
 
       {/* BACKGROUND MUSIC */}
 
@@ -339,7 +354,7 @@ export default function ChristmasSurprise() {
                 A SPECIAL CHRISTMAS DELIVERY
               </p>
 
-              <h1 className="mx-auto mt-5 max-w-3xl font-heading text-4xl font-bold leading-tight text-[#FFE9A7] md:text-6xl">
+              <h1 className="mx-auto mt-5 max-w-3xl font-heading text-3xl font-bold leading-tight text-[#FFE9A7] sm:text-4xl md:text-6xl">
                 Someone Sent You
                 <br />
                 Christmas Magic!
@@ -353,7 +368,7 @@ export default function ChristmasSurprise() {
 
             {/* SNOW GLOBE */}
 
-            <div className="relative h-[300px] w-full max-w-xl md:h-[390px]">
+            <div className="relative h-[clamp(220px,75vw,390px)] w-full max-w-xl">
 
               <SceneErrorBoundary>
                 <SnowGlobeScene />
@@ -372,13 +387,13 @@ export default function ChristmasSurprise() {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={startSurprise}
-                className="inline-flex items-center justify-center gap-3 rounded-full border-2 border-[#FFE9A7] bg-[#C41E3A] px-7 py-4 font-semibold text-white shadow-[0_0_35px_rgba(212,175,55,0.25)]"
+                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#FFE9A7] bg-[#C41E3A] px-5 py-4 sm:px-7 font-semibold text-white shadow-[0_0_35px_rgba(212,175,55,0.25)]"
               >
-                <Gift size={23} />
+                <Gift size={23} className="shrink-0" />
 
                 Open My Surprise
 
-                <Sparkles size={20} />
+                <Sparkles size={20} className="shrink-0" />
               </motion.button>
 
               <p className="mt-5 text-xs text-white/50">
@@ -398,12 +413,12 @@ export default function ChristmasSurprise() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.8 }}
-            className="relative flex min-h-[100svh] flex-col justify-end"
+            className="relative flex min-h-[100svh] flex-col"
           >
 
             {/* 3D WORLD */}
 
-            <div className="absolute inset-0">
+            <div className="relative order-2 h-[clamp(240px,75vw,420px)] w-full shrink-0 overflow-hidden sm:h-[420px] lg:h-[500px]">
 
               <SceneErrorBoundary>
 
@@ -426,11 +441,11 @@ export default function ChristmasSurprise() {
 
             {/* GRADIENT */}
 
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#07172F]/70 via-transparent to-[#07172F]/95" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#07172F]/30 via-transparent to-[#07172F]/40" />
 
             {/* TOP HEADING */}
 
-            <div className="pointer-events-none relative z-10 px-5 pb-4 pt-24 text-center">
+            <div className="pointer-events-none relative z-10 order-1 px-4 pb-3 pt-24 text-center">
 
               <motion.h1
                 initial={{ opacity: 0, y: -20 }}
@@ -450,11 +465,10 @@ export default function ChristmasSurprise() {
 
             </div>
 
-            <div className="min-h-[300px] flex-1 md:min-h-[380px]" />
 
             {/* BOTTOM CONTENT */}
 
-            <div className="relative z-10 px-4 pb-8 pt-5 text-center md:pb-12">
+            <div className="relative z-10 order-3 mx-auto w-full max-w-3xl px-4 pb-8 pt-5 text-center md:pb-12">
 
               <AnimatePresence mode="wait">
 
@@ -476,13 +490,13 @@ export default function ChristmasSurprise() {
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                       onClick={openGift}
-                      className="inline-flex items-center gap-3 rounded-full border-2 border-[#FFE9A7] bg-[#C41E3A] px-8 py-4 font-semibold text-white shadow-2xl"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#FFE9A7] bg-[#C41E3A] px-5 py-4 sm:px-8 font-semibold text-white shadow-2xl"
                     >
-                      <Gift size={23} />
+                      <Gift size={23} className="shrink-0" />
 
                       Unwrap My Gift
 
-                      <Sparkles size={20} />
+                      <Sparkles size={20} className="shrink-0" />
                     </motion.button>
 
                   </motion.div>
@@ -525,6 +539,7 @@ export default function ChristmasSurprise() {
                 {stage === "wish" && (
                   <motion.div
                     key="wish"
+                     ref={wishRef}
                     initial={{
                       opacity: 0,
                       scale: 0.85,
@@ -536,7 +551,7 @@ export default function ChristmasSurprise() {
                       y: 0,
                     }}
                     transition={{ duration: 0.7 }}
-                    className="mx-auto max-w-2xl rounded-3xl border border-[#D4AF37]/70 bg-[#07172F]/85 p-5 shadow-[0_0_45px_rgba(212,175,55,0.15)] backdrop-blur-lg md:p-8"
+                    className="mx-auto w-full min-w-0 max-w-2xl scroll-mt-4 rounded-3xl border border-[#D4AF37]/70 bg-[#07172F]/85 p-5 shadow-[0_0_45px_rgba(212,175,55,0.15)] backdrop-blur-lg md:p-8"
                   >
 
                     <motion.div
@@ -556,13 +571,13 @@ export default function ChristmasSurprise() {
                       A CHRISTMAS WISH FOR YOU
                     </p>
 
-                    <h2 className="mt-4 font-heading text-4xl font-bold text-[#FFE9A7] md:text-6xl">
+                    <h2 className="mt-4 font-heading text-3xl font-bold text-[#FFE9A7] sm:text-4xl md:text-6xl">
                       Merry Christmas!
                     </h2>
 
                     <div className="mx-auto my-5 h-px w-24 bg-[#D4AF37]" />
 
-                    <p className="whitespace-pre-wrap break-words text-base leading-relaxed text-white/95 md:text-lg">
+                    <p className="whitespace-pre-wrap [overflow-wrap:anywhere] text-base leading-relaxed text-white/95 md:text-lg">
                       {message}
                     </p>
 
@@ -573,7 +588,7 @@ export default function ChristmasSurprise() {
                           With love,
                         </p>
 
-                        <p className="mt-1 break-words font-heading text-2xl font-bold text-[#FFE9A7]">
+                        <p className="mt-1 [overflow-wrap:anywhere] font-heading text-2xl font-bold text-[#FFE9A7]">
                           {sender} ❤️
                         </p>
 
@@ -645,11 +660,11 @@ export default function ChristmasSurprise() {
                       to="/christmas-magic"
                       className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#C41E3A] px-5 py-4 text-sm font-semibold text-white hover:bg-[#A5152E]"
                     >
-                      <Gift size={20} />
+                      <Gift size={20} className="shrink-0" />
 
                       Create Your Own Surprise
 
-                      <ArrowRight size={18} />
+                      <ArrowRight size={18} className="shrink-0" />
                     </Link>
 
                   </motion.div>

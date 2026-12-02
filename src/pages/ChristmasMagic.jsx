@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 
 import {
@@ -12,6 +12,7 @@ import {
   MessageCircle,
   RotateCcw,
   Heart,
+  X,
 } from "lucide-react";
 
 import ChristmasWorld from "../components/christmas-magic/scenes/ChristmasWorld";
@@ -68,6 +69,20 @@ export default function ChristmasMagic() {
   const [shareLink, setShareLink] = useState("");
   const [copied, setCopied] = useState(false);
   const [status, setStatus] = useState("");
+
+  const dialogRef = useRef(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!shareLink || !dialog) return;
+    dialog.showModal();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      dialog.close();
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [shareLink]);
 
   const invalidateLink = () => {
     setShareLink("");
@@ -437,92 +452,67 @@ export default function ChristmasMagic() {
 
             </div>
 
-            {/* GENERATED LINK */}
-
-            {shareLink && (
-              <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="rounded-3xl border-2 border-[#D4AF37] bg-white p-6 shadow-xl"
-              >
-
-                <div className="flex items-center gap-3">
-
-                  <div className="rounded-full bg-[#165B33]/10 p-3">
-                    <Check size={25} />
-                  </div>
-
-                  <div>
-                    <h3 className="font-heading text-xl font-bold">
-                      Your Magic Link Is Ready!
-                    </h3>
-
-                    <p className="mt-1 text-xs text-gray-500">
-                      Share it with everyone you love.
-                    </p>
-                  </div>
-
-                </div>
-
-                <div className="mt-5 flex gap-2">
-
-                  <input
-                    aria-label="Generated surprise link"
-                    readOnly
-                    value={shareLink}
-                    onFocus={(event) => event.target.select()}
-                    className="min-w-0 flex-1 rounded-xl border border-gray-200 bg-gray-50 p-3 text-xs"
-                  />
-
-                  <button
-                    onClick={copyLink}
-                    aria-label="Copy surprise link"
-                    className="rounded-xl bg-[#165B33] px-4 text-white"
-                  >
-                    {copied ? (
-                      <Check size={20} />
-                    ) : (
-                      <Copy size={20} />
-                    )}
-                  </button>
-
-                </div>
-
-                <div className="mt-4 grid gap-3 sm:grid-cols-2">
-
-                  <button
-                    onClick={shareWhatsApp}
-                    className="flex items-center justify-center gap-2 rounded-xl bg-[#128C7E] px-4 py-3 text-sm font-semibold text-white"
-                  >
-                    <MessageCircle size={18} />
-                    WhatsApp
-                  </button>
-
-                  <button
-                    onClick={shareSurprise}
-                    className="flex items-center justify-center gap-2 rounded-xl bg-[#C41E3A] px-4 py-3 text-sm font-semibold text-white"
-                  >
-                    <Share2 size={18} />
-                    Share Surprise
-                  </button>
-
-                </div>
-
-                <p
-                  role="status"
-                  className="mt-4 text-center text-xs text-[#165B33]"
-                >
-                  {status}
-                </p>
-
-              </motion.div>
-            )}
 
           </div>
 
         </div>
 
       </section>
+
+      {/* SHARE LINK POPUP */}
+      <dialog
+        ref={dialogRef}
+        aria-labelledby="magic-popup-title"
+        onCancel={(event) => {
+          event.preventDefault();
+          invalidateLink();
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) invalidateLink();
+        }}
+        className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%_-_2rem)] max-w-md overflow-y-auto rounded-3xl border border-[#D4AF37] bg-[#07172F] p-0 text-white shadow-2xl backdrop:bg-black/65 backdrop:backdrop-blur-sm"
+      >
+        {shareLink && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            className="relative p-5 text-center sm:p-7"
+          >
+            <button type="button" onClick={invalidateLink}
+              aria-label="Close popup"
+              className="absolute right-3 top-3 rounded-full p-2 text-[#FFE9A7] hover:bg-white/10">
+              <X size={22} />
+            </button>
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-[#D4AF37] bg-white/10">
+              <Gift size={32} className="text-[#FFE9A7]" />
+            </div>
+            <h2 id="magic-popup-title" className="font-heading text-2xl font-bold text-[#FFE9A7] sm:text-3xl">
+              Your Christmas Magic Is Ready!
+            </h2>
+            <p className="mt-3 text-sm text-white/75">Share a little Christmas magic with someone special.</p>
+            <input aria-label="Generated surprise link" readOnly value={shareLink}
+              onFocus={(event) => event.target.select()}
+              className="mt-5 w-full min-w-0 rounded-xl border border-[#D4AF37]/50 bg-white/10 p-3 text-xs text-[#FFE9A7]" />
+            <div className="mt-4 grid gap-3">
+              <button type="button" onClick={copyLink} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#C41E3A] px-4 py-3 text-sm font-semibold">
+                {copied ? <Check size={20} /> : <Copy size={20} />}
+                {copied ? "Link Copied!" : "Copy Magic Link"}
+              </button>
+              <button type="button" onClick={shareWhatsApp} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#165B33] px-4 py-3 text-sm font-semibold">
+                <MessageCircle size={18} /> Share via WhatsApp
+              </button>
+              <button type="button" onClick={shareSurprise} className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#D4AF37]/50 px-4 py-3 text-sm text-[#FFE9A7]">
+                <Share2 size={18} /> Share Surprise
+              </button>
+              <button type="button" onClick={previewSurprise} className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#D4AF37]/50 px-4 py-3 text-sm text-[#FFE9A7]">
+                <Play size={18} /> Preview My Surprise
+              </button>
+            </div>
+            <p role="status" className="mt-4 break-words text-xs text-[#FFE9A7]">{status}</p>
+            <p className="mt-3 text-xs text-white/60">A little magic. A lot of love. ❤️</p>
+          </motion.div>
+        )}
+      </dialog>
 
       {/* HOW IT WORKS */}
 

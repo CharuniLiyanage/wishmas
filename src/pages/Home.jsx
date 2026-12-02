@@ -54,9 +54,9 @@ export default function Home() {
       {/* ================= HERO SECTION ================= */}
 
       <section
-        className="relative flex min-h-screen flex-col items-center overflow-hidden bg-cover bg-center px-4 pb-16"
+        className="relative flex flex-col items-center overflow-hidden bg-[#850d20] px-4 pb-0 lg:min-h-screen lg:bg-cover lg:bg-center lg:bg-[image:var(--hero-image)] lg:pb-16"
         style={{
-          backgroundImage: `url("${assetPath("images/christmas-hero.png")}")`,
+          "--hero-image": `url("${assetPath("images/christmas-hero.png")}")`,
         }}
       >
         {/* Background Overlay */}
@@ -110,7 +110,7 @@ export default function Home() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
-          className="relative z-20 mx-auto mt-6 max-w-3xl text-center lg:mt-16"
+          className="relative z-20 mx-auto mt-6 w-full max-w-3xl text-center lg:mt-16"
         >
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/15 px-5 py-2 text-xs font-medium tracking-widest text-white backdrop-blur-md">
             <Sparkles size={16} className="text-yellow-300" />
@@ -141,13 +141,20 @@ export default function Home() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={scrollToActivities}
-            className="mt-8 inline-flex items-center gap-3 rounded-full border-2 border-[#FFD700] bg-[#165B33] px-7 py-4 font-semibold text-white shadow-xl transition-colors hover:bg-[#0D4022]"
+            className="mt-8 inline-flex items-center max-w-full justify-center gap-2 rounded-full border-2 border-[#FFD700] bg-[#165B33] px-4 py-3 text-sm font-semibold sm:gap-3 sm:px-7 sm:py-4 sm:text-base text-white shadow-xl transition-colors hover:bg-[#0D4022]"
           >
             <Gift size={21} />
             Explore Christmas Magic
             <ArrowDown size={18} />
           </motion.button>
         </motion.div>
+
+        {/* Full, uncropped hero artwork on mobile and tablet */}
+        <img
+          src={assetPath("images/christmas-hero.png")}
+          alt="Santa, reindeer, Christmas tree and snowy village"
+          className="relative z-10 mt-6 block h-auto w-[calc(100%+2rem)] max-w-none lg:hidden"
+        />
       </section>
 
       {/* ================= ACTIVITIES SECTION ================= */}
