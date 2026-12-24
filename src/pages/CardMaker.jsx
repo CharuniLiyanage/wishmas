@@ -1,4 +1,5 @@
-﻿import { useRef, useState } from "react";
+﻿
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { toPng } from "html-to-image";
 import assetPath from "../utils/assetPath";
@@ -97,13 +98,13 @@ const inputClass =
 
 export default function CardMaker() {
   const cardRef = useRef(null);
+  const formRef = useRef(null);
 
   const [recipient, setRecipient] = useState("");
   const [sender, setSender] = useState("");
   const [message, setMessage] = useState(defaultMessage);
 
-  const [selectedTemplate, setSelectedTemplate] =
-    useState("luxury");
+  const [selectedTemplate, setSelectedTemplate] = useState("luxury");
 
   const [downloading, setDownloading] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -119,6 +120,19 @@ export default function CardMaker() {
     setShareLink("");
     setCopied(false);
     setStatus("");
+  };
+
+  // ================= TEMPLATE SELECTION & NAVIGATION =================
+
+  const selectTemplate = (templateId) => {
+    updateField(setSelectedTemplate, templateId);
+
+    requestAnimationFrame(() => {
+      formRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
   };
 
   // ================= SHARE LINK =================
@@ -157,9 +171,7 @@ export default function CardMaker() {
 
       const link = document.createElement("a");
 
-      link.download =
-        `wishmas-${selectedTemplate}-card.png`;
-
+      link.download = `wishmas-${selectedTemplate}-card.png`;
       link.href = dataUrl;
       link.click();
 
@@ -167,9 +179,7 @@ export default function CardMaker() {
     } catch (error) {
       console.error("Card download failed:", error);
 
-      setStatus(
-        "Unable to download the card. Please try again."
-      );
+      setStatus("Unable to download the card. Please try again.");
     } finally {
       setDownloading(false);
     }
@@ -286,7 +296,6 @@ export default function CardMaker() {
           </p>
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3 text-xs text-[#FFE9A7]">
-
             <span className="rounded-full bg-white/10 px-4 py-2">
               8 Premium Designs
             </span>
@@ -298,7 +307,6 @@ export default function CardMaker() {
             <span className="rounded-full bg-white/10 px-4 py-2">
               Instant Sharing
             </span>
-
           </div>
         </motion.div>
 
@@ -321,7 +329,6 @@ export default function CardMaker() {
           >
 
             <div className="mb-6 flex items-center gap-3">
-
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#165B33] text-white">
                 <Palette size={23} />
               </div>
@@ -335,7 +342,6 @@ export default function CardMaker() {
                   Choose Your Design
                 </h2>
               </div>
-
             </div>
 
             <p className="mb-5 text-xs leading-relaxed text-gray-500">
@@ -352,9 +358,7 @@ export default function CardMaker() {
                   whileHover={{ y: -4 }}
                   whileTap={{ scale: 0.97 }}
                   aria-pressed={selectedTemplate === item.id}
-                  onClick={() =>
-                    updateField(setSelectedTemplate, item.id)
-                  }
+                  onClick={() => selectTemplate(item.id)}
                   className="group text-left"
                 >
 
@@ -365,7 +369,6 @@ export default function CardMaker() {
                         : "border-transparent hover:border-[#165B33]/40"
                     }`}
                   >
-
                     <img
                       src={item.image}
                       alt={item.name}
@@ -379,7 +382,6 @@ export default function CardMaker() {
                         <Check size={15} />
                       </div>
                     )}
-
                   </div>
 
                   <p
@@ -402,14 +404,14 @@ export default function CardMaker() {
           {/* PERSONALIZATION FORM */}
 
           <motion.div
+            ref={formRef}
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="rounded-3xl border border-[#D4AF37]/25 bg-white p-5 shadow-lg md:p-7"
+            className="scroll-mt-24 rounded-3xl border border-[#D4AF37]/25 bg-white p-5 shadow-lg md:p-7"
           >
 
             <div className="mb-6 flex items-center gap-3">
-
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#C41E3A] text-white">
                 <Heart size={23} />
               </div>
@@ -423,7 +425,6 @@ export default function CardMaker() {
                   Make It Personal
                 </h2>
               </div>
-
             </div>
 
             <div className="space-y-5">
@@ -447,10 +448,7 @@ export default function CardMaker() {
                     maxLength={40}
                     placeholder="Someone Special"
                     onChange={(event) =>
-                      updateField(
-                        setRecipient,
-                        event.target.value
-                      )
+                      updateField(setRecipient, event.target.value)
                     }
                     className={inputClass}
                   />
@@ -473,10 +471,7 @@ export default function CardMaker() {
                     maxLength={40}
                     placeholder="Your Name"
                     onChange={(event) =>
-                      updateField(
-                        setSender,
-                        event.target.value
-                      )
+                      updateField(setSender, event.target.value)
                     }
                     className={inputClass}
                   />
@@ -501,10 +496,7 @@ export default function CardMaker() {
                   value={message}
                   placeholder="Write a beautiful Christmas wish..."
                   onChange={(event) =>
-                    updateField(
-                      setMessage,
-                      event.target.value
-                    )
+                    updateField(setMessage, event.target.value)
                   }
                   className={`${inputClass} resize-none leading-relaxed`}
                 />
@@ -543,9 +535,7 @@ export default function CardMaker() {
           {/* PREVIEW HEADER */}
 
           <div className="mb-6 flex items-center justify-between gap-3">
-
             <div className="flex items-center gap-3">
-
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#165B33] text-white">
                 <Eye size={23} />
               </div>
@@ -559,14 +549,12 @@ export default function CardMaker() {
                   Live Preview
                 </h2>
               </div>
-
             </div>
 
             <div className="flex items-center gap-1.5 rounded-full bg-green-50 px-3 py-2 text-[10px] font-medium text-[#165B33]">
               <span className="h-2 w-2 animate-pulse rounded-full bg-green-500" />
               LIVE
             </div>
-
           </div>
 
           {/* CARD PREVIEW AREA */}
@@ -668,9 +656,7 @@ export default function CardMaker() {
                   className="mt-[4%] w-full whitespace-pre-wrap [overflow-wrap:anywhere]"
                   style={{
                     fontSize:
-                      message.length > 200
-                        ? "3cqw"
-                        : "3.6cqw",
+                      message.length > 200 ? "3cqw" : "3.6cqw",
                     lineHeight: 1.65,
                   }}
                 >
@@ -720,7 +706,6 @@ export default function CardMaker() {
           {/* SELECTED TEMPLATE INFORMATION */}
 
           <div className="mt-4 flex items-center justify-between gap-3">
-
             <div className="flex items-center gap-2 text-xs text-gray-500">
               <Image size={15} />
               {template.name}
@@ -729,7 +714,6 @@ export default function CardMaker() {
             <span className="rounded-full bg-[#FFF5E1] px-3 py-1.5 text-[10px] font-medium text-[#946B29]">
               Premium Design
             </span>
-
           </div>
 
           {/* ================= ACTION BUTTONS ================= */}
@@ -766,12 +750,7 @@ export default function CardMaker() {
                 onClick={copyLink}
                 className="flex items-center justify-center gap-2 rounded-xl border border-[#165B33] px-3 py-3 text-sm font-medium text-[#165B33] transition-colors hover:bg-[#165B33]/5"
               >
-                {copied ? (
-                  <Check size={17} />
-                ) : (
-                  <Copy size={17} />
-                )}
-
+                {copied ? <Check size={17} /> : <Copy size={17} />}
                 {copied ? "Copied!" : "Copy Link"}
               </button>
 
@@ -792,7 +771,6 @@ export default function CardMaker() {
 
           {shareLink && (
             <div className="mt-5 rounded-xl border border-[#165B33]/20 bg-[#FFF5E1] p-4">
-
               <label
                 htmlFor="share-link"
                 className="mb-2 block text-xs font-semibold text-[#165B33]"
@@ -812,7 +790,6 @@ export default function CardMaker() {
                 Anyone with this link can view your greeting.
                 Avoid including private information.
               </p>
-
             </div>
           )}
 

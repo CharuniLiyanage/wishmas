@@ -179,7 +179,6 @@ export default function ChristmasSurprise() {
 
     revealedRef.current = true;
 
-    // Immediately replace the Wonderland scene with the letter.
     setStage("letter");
 
     const colors = [
@@ -406,7 +405,7 @@ export default function ChristmasSurprise() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.7 }}
-            className="relative flex min-h-[100svh] flex-col items-center justify-center px-4 pb-10 pt-24 sm:px-6"
+            className="relative flex min-h-[100svh] flex-col items-center justify-start px-4 pb-32 pt-20 sm:px-6"
           >
 
             {/* LETTER CONTENT */}
@@ -447,13 +446,13 @@ export default function ChristmasSurprise() {
                   {/* OPTIONAL SENDER SIGN-OFF */}
 
                   {sender && (
-                    <div className="absolute bottom-[17%] left-[12%] right-[12%] text-center">
+                    <div className="absolute bottom-[5%] left-[12%] right-[12%] text-left">
 
-                      <p className="font-serif text-[11px] italic text-[#351018] sm:text-sm">
+                      <p className="font-serif text-xs italic text-white/90 sm:text-sm">
                         {senderLabel}
                       </p>
 
-                      <p className="mt-0.5 font-serif text-sm font-bold text-[#351018] drop-shadow-sm sm:text-base md:text-lg">
+                      <p className="mt-0.5 font-serif text-base font-bold text-white drop-shadow-sm sm:text-lg md:text-xl">
                         {sender} {senderEmoji}
                       </p>
 
@@ -518,22 +517,29 @@ export default function ChristmasSurprise() {
                 Share a little happiness with someone special.
               </p>
 
-              {/* CREATE YOUR OWN SURPRISE */}
-
-              <Link
-                to="/christmas-magic"
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#165B33] to-[#0D4525] px-5 py-4 text-sm font-semibold text-white shadow-lg transition hover:from-[#0D4525] hover:to-[#08351B]"
-              >
-                <Gift size={20} />
-                Create Your Own Surprise
-                <ArrowRight size={18} />
-              </Link>
-
             </div>
 
             <p className="relative z-10 mt-8 text-xs text-white/40">
               Made with love by Wishmas ❤️
             </p>
+
+            {/* STICKY CREATE YOUR OWN SURPRISE BUTTON */}
+
+            <motion.div
+              initial={{ opacity: 0, y: 25 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.1, duration: 0.5 }}
+              className="fixed inset-x-0 bottom-0 z-40 border-t border-[#D4AF37]/30 bg-[#07172F]/95 px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] shadow-[0_-8px_30px_rgba(0,0,0,0.25)] backdrop-blur-xl"
+            >
+              <Link
+                to="/christmas-magic"
+                className="mx-auto flex w-full max-w-3xl items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#165B33] to-[#0D4525] px-5 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:from-[#0D4525] hover:to-[#08351B]"
+              >
+                <Gift size={20} />
+                Create Your Own Surprise
+                <ArrowRight size={18} />
+              </Link>
+            </motion.div>
 
           </motion.section>
 

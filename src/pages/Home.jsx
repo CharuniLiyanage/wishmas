@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 import {
   Gift,
@@ -11,6 +12,7 @@ import assetPath from "../utils/assetPath";
 import { Link } from "react-router-dom";
 
 const MotionLink = motion.create(Link);
+
 const features = [
   {
     title: "Christmas Card Maker",
@@ -54,13 +56,13 @@ export default function Home() {
       {/* ================= HERO SECTION ================= */}
 
       <section
-        className="relative flex flex-col items-center overflow-hidden bg-[#850d20] px-4 pb-0 lg:min-h-screen lg:bg-cover lg:bg-center lg:bg-[image:var(--hero-image)] lg:pb-16"
+        className="relative flex min-h-[680px] flex-col items-center justify-center overflow-hidden bg-[#850d20] bg-cover bg-center px-4 py-16 sm:min-h-[750px] lg:min-h-screen lg:py-20"
         style={{
-          "--hero-image": `url("${assetPath("images/christmas-hero.png")}")`,
+          backgroundImage: `url("${assetPath("images/christmas-hero.png")}")`,
         }}
       >
         {/* Background Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/10" />
+        <div className="absolute inset-0 bg-black/40" />
 
         {/* Animated Snowfall */}
         <div
@@ -100,7 +102,7 @@ export default function Home() {
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="relative z-30 mt-5 flex w-full justify-center lg:absolute lg:right-6 lg:top-6 lg:mt-0 lg:w-auto xl:right-10"
+          className="relative z-30 mb-8 flex w-full justify-center lg:absolute lg:right-6 lg:top-6 lg:mb-0 lg:w-auto xl:right-10"
         >
           <Countdown />
         </motion.div>
@@ -110,7 +112,7 @@ export default function Home() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
-          className="relative z-20 mx-auto mt-6 w-full max-w-3xl text-center lg:mt-16"
+          className="relative z-20 mx-auto w-full max-w-3xl text-center"
         >
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/15 px-5 py-2 text-xs font-medium tracking-widest text-white backdrop-blur-md">
             <Sparkles size={16} className="text-yellow-300" />
@@ -121,7 +123,7 @@ export default function Home() {
           <h1
             className="font-heading text-[clamp(3.5rem,8vw,8rem)] font-bold leading-tight text-white"
             style={{
-              textShadow: "0 5px 20px rgba(0,0,0,0.35)",
+              textShadow: "0 5px 20px rgba(0,0,0,0.45)",
             }}
           >
             Wishmas
@@ -141,27 +143,20 @@ export default function Home() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={scrollToActivities}
-            className="mt-8 inline-flex items-center max-w-full justify-center gap-2 rounded-full border-2 border-[#FFD700] bg-[#165B33] px-4 py-3 text-sm font-semibold sm:gap-3 sm:px-7 sm:py-4 sm:text-base text-white shadow-xl transition-colors hover:bg-[#0D4022]"
+            className="mt-8 inline-flex max-w-full items-center justify-center gap-2 rounded-full border-2 border-[#FFD700] bg-[#165B33] px-4 py-3 text-sm font-semibold text-white shadow-xl transition-colors hover:bg-[#0D4022] sm:gap-3 sm:px-7 sm:py-4 sm:text-base"
           >
             <Gift size={21} />
             Explore Christmas Magic
             <ArrowDown size={18} />
           </motion.button>
         </motion.div>
-
-        {/* Full, uncropped hero artwork on mobile and tablet */}
-        <img
-          src={assetPath("images/christmas-hero.png")}
-          alt="Santa, reindeer, Christmas tree and snowy village"
-          className="relative z-10 mt-6 block h-auto w-[calc(100%+2rem)] max-w-none lg:hidden"
-        />
       </section>
 
       {/* ================= ACTIVITIES SECTION ================= */}
 
       <section
         id="activities"
-        className="scroll-mt-20 relative overflow-hidden bg-[#FFF5E1] px-5 py-20"
+        className="relative scroll-mt-20 overflow-hidden bg-[#FFF5E1] px-5 py-20"
       >
         {/* Background Decorations */}
         <div
@@ -218,30 +213,78 @@ export default function Home() {
 
           {/* Featured Christmas Magic */}
           <div className="mb-14 grid overflow-hidden rounded-[28px] border-2 border-[#D4AF37] bg-[#07172F] text-white shadow-xl md:grid-cols-2">
-            <div className="relative flex min-h-[260px] items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_center,#31576B,#07172F_75%)]" aria-hidden="true">
-              <div className="absolute inset-0 bg-cover bg-center opacity-25" style={{ backgroundImage: `url("${assetPath("images/christmas-hero.png")}")` }} />
+
+            <div
+              className="relative flex min-h-[260px] items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_center,#31576B,#07172F_75%)]"
+              aria-hidden="true"
+            >
+              <div
+                className="absolute inset-0 bg-cover bg-center opacity-25"
+                style={{
+                  backgroundImage: `url("${assetPath("images/christmas-hero.png")}")`,
+                }}
+              />
+
               {Array.from({ length: 24 }, (_, index) => (
-                <span key={index} className="absolute text-[#FFE9A7]/70" style={{ left: `${(index * 37) % 100}%`, top: `${(index * 23) % 100}%` }}>✦</span>
+                <span
+                  key={index}
+                  className="absolute text-[#FFE9A7]/70"
+                  style={{
+                    left: `${(index * 37) % 100}%`,
+                    top: `${(index * 23) % 100}%`,
+                  }}
+                >
+                  ✦
+                </span>
               ))}
+
               <div className="relative text-center">
-                <div className="text-7xl drop-shadow-xl sm:text-8xl">🎄</div>
-                <div className="mt-2 flex items-center justify-center gap-4 text-5xl sm:text-6xl">🎅 🎁 ⛄</div>
+                <div className="text-7xl drop-shadow-xl sm:text-8xl">
+                  🎄
+                </div>
+
+                <div className="mt-2 flex items-center justify-center gap-4 text-5xl sm:text-6xl">
+                  🎅 🎁 ⛄
+                </div>
               </div>
             </div>
+
             <div className="flex flex-col items-start justify-center p-7 md:p-10">
+
               <span className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/50 bg-[#D4AF37]/10 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#FFE9A7]">
-                <Sparkles size={15} /> Featured Experience
+                <Sparkles size={15} />
+                Featured Experience
               </span>
-              <h3 className="mt-5 font-heading text-4xl font-bold text-[#FFE9A7] md:text-5xl">Christmas Magic</h3>
-              <p className="mt-4 text-sm leading-relaxed text-white/85 md:text-base">Surprise your loved ones with an animated 3D Christmas world, a magical gift and your own heartfelt Christmas wish.</p>
-              <p className="mt-5 text-xs leading-relaxed text-[#FFE9A7]">3D Animation · Personalized Wishes · Shareable Links</p>
-              <MotionLink to="/christmas-magic" whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="mt-7 inline-flex items-center gap-3 rounded-full border border-[#FFE9A7] bg-[#C41E3A] px-6 py-4 text-sm font-semibold text-white hover:bg-[#A5152E]">
-                <Gift size={20} className="shrink-0" /> Create a Christmas Surprise <ArrowRight size={18} className="shrink-0" />
+
+              <h3 className="mt-5 font-heading text-4xl font-bold text-[#FFE9A7] md:text-5xl">
+                Christmas Magic
+              </h3>
+
+              <p className="mt-4 text-sm leading-relaxed text-white/85 md:text-base">
+                Surprise your loved ones with an animated 3D Christmas world, a magical gift and your own heartfelt Christmas wish.
+              </p>
+
+              <p className="mt-5 text-xs leading-relaxed text-[#FFE9A7]">
+                3D Animation · Personalized Wishes · Shareable Links
+              </p>
+
+              <MotionLink
+                to="/christmas-magic"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                className="mt-7 inline-flex items-center gap-3 rounded-full border border-[#FFE9A7] bg-[#C41E3A] px-6 py-4 text-sm font-semibold text-white hover:bg-[#A5152E]"
+              >
+                <Gift size={20} className="shrink-0" />
+                Create a Christmas Surprise
+                <ArrowRight size={18} className="shrink-0" />
               </MotionLink>
+
             </div>
           </div>
 
-          <h3 className="mb-8 text-center font-heading text-3xl font-bold text-[#165B33]">More Christmas Fun</h3>
+          <h3 className="mb-8 text-center font-heading text-3xl font-bold text-[#165B33]">
+            More Christmas Fun
+          </h3>
 
           {/* Christmas Activity Cards */}
           <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
@@ -270,7 +313,7 @@ export default function Home() {
 
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute right-5 bottom-6 text-5xl text-white/10"
+                  className="pointer-events-none absolute bottom-6 right-5 text-5xl text-white/10"
                 >
                   ❄
                 </div>
