@@ -21,15 +21,24 @@ const BASE_PATH = assetPath("models/christmas-magic");
 
 function CameraAnimation({ celebrated }) {
   const elapsed = useRef(0);
+  const celebrationProgress = useRef(0);
 
   useFrame(({ camera }, delta) => {
     elapsed.current += delta;
 
-    const time = elapsed.current;
+    celebrationProgress.current +=
+      ((celebrated ? 1 : 0) - celebrationProgress.current) *
+      (1 - Math.exp(-delta * 1.8));
 
-    const targetX = Math.sin(time * 0.18) * 0.65;
-    const targetY = celebrated ? 4.8 : 4.2;
-    const targetZ = celebrated ? 13 : 14.5;
+    const time = elapsed.current;
+    const progress = celebrationProgress.current;
+
+    const targetX =
+      Math.sin(time * 0.18) * 0.65 +
+      Math.sin(time * 2.5) * 0.08 * progress;
+
+    const targetY = 4.2 + progress * 0.6;
+    const targetZ = 14.5 - progress * 2.2;
 
     const smoothing = 1 - Math.exp(-delta * 2);
 
@@ -46,6 +55,120 @@ function CameraAnimation({ celebrated }) {
   });
 
   return null;
+}
+
+// ================= CELEBRATION ATMOSPHERE =================
+
+function CelebrationAtmosphere({ celebrated }) {
+  const groupRef = useRef();
+  const goldLightRef = useRef();
+  const blueLightRef = useRef();
+  const progress = useRef(0);
+
+  useFrame(({ clock }, delta) => {
+    progress.current +=
+      ((celebrated ? 1 : 0) - progress.current) *
+      (1 - Math.exp(-delta * 2));
+
+    const amount = progress.current;
+    const time = clock.elapsedTime;
+
+    if (groupRef.current) {
+      groupRef.current.visible = amount > 0.01;
+
+      groupRef.current.scale.setScalar(
+        0.7 + amount * 0.65
+      );
+
+      groupRef.current.rotation.y =
+        time * 0.22 * amount;
+    }
+
+    if (goldLightRef.current) {
+      goldLightRef.current.intensity =
+        12 + amount * (25 + Math.sin(time * 3) * 5);
+    }
+
+    if (blueLightRef.current) {
+      blueLightRef.current.intensity =
+        8 + amount * (18 + Math.sin(time * 2) * 4);
+    }
+  });
+
+  return (
+    <>
+      <pointLight
+        ref={goldLightRef}
+        position={[0, 3, 2]}
+        color="#FFD76A"
+        intensity={12}
+        distance={22}
+        decay={2}
+      />
+
+      <pointLight
+        ref={blueLightRef}
+        position={[0, 5, -3]}
+        color="#64BFFF"
+        intensity={8}
+        distance={30}
+        decay={2}
+      />
+
+      <group ref={groupRef} visible={false} position={[0, 0.3, 0]}>
+        {/* Golden horizontal magic ring */}
+
+        <mesh rotation={[-Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[3.2, 0.035, 12, 100]} />
+          <meshBasicMaterial
+            color="#FFD76A"
+            transparent
+            opacity={0.9}
+            toneMapped={false}
+          />
+        </mesh>
+
+        {/* Blue outer ring */}
+
+        <mesh rotation={[-Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[4.1, 0.025, 12, 100]} />
+          <meshBasicMaterial
+            color="#7BD7FF"
+            transparent
+            opacity={0.8}
+            toneMapped={false}
+          />
+        </mesh>
+
+        {/* Vertical magical ring */}
+
+        <mesh position={[0, 2.5, -0.5]}>
+          <torusGeometry args={[3.1, 0.035, 12, 100]} />
+          <meshBasicMaterial
+            color="#FFE8A3"
+            transparent
+            opacity={0.75}
+            toneMapped={false}
+          />
+        </mesh>
+
+        {/* Second vertical ring */}
+
+        <mesh
+          position={[0, 2.5, -0.5]}
+          rotation={[0, Math.PI / 2, 0]}
+        >
+          <torusGeometry args={[3.1, 0.025, 12, 100]} />
+          <meshBasicMaterial
+            color="#77CFFF"
+            transparent
+            opacity={0.65}
+            toneMapped={false}
+          />
+        </mesh>
+      </group>
+    </>
+  );
 }
 
 // ================= SNOW GROUND =================
@@ -179,11 +302,8 @@ function ChristmasForest() {
       ))}
 
       <PineTree position={[-8, 0, -3]} scale={1.3} />
-
       <PineTree position={[8, 0, -3]} scale={1.3} />
-
       <PineTree position={[-10, 0, 1]} scale={1.5} />
-
       <PineTree position={[10, 0, 1]} scale={1.5} />
     </group>
   );
@@ -218,11 +338,7 @@ function Mountains() {
             </mesh>
 
             <mesh
-              position={[
-                0,
-                height * 0.8,
-                0,
-              ]}
+              position={[0, height * 0.8, 0]}
             >
               <coneGeometry
                 args={[2.5, height * 0.4, 6]}
@@ -360,8 +476,9 @@ function DecorativeGifts() {
 
 // ================= GLOWING LIGHTS =================
 
-function FestiveLights() {
+function FestiveLights({ celebrated }) {
   const groupRef = useRef();
+  const progress = useRef(0);
 
   const colors = [
     "#FFD700",
@@ -371,18 +488,28 @@ function FestiveLights() {
     "#FFFFFF",
   ];
 
-  useFrame(({ clock }) => {
+  useFrame(({ clock }, delta) => {
     if (!groupRef.current) return;
+
+    progress.current +=
+      ((celebrated ? 1 : 0) - progress.current) *
+      (1 - Math.exp(-delta * 2));
+
+    const amount = progress.current;
 
     groupRef.current.children.forEach(
       (child, index) => {
         if (child.material) {
+          const normalPulse =
+            Math.sin(clock.elapsedTime * 2 + index) * 0.8;
+
+          const celebrationPulse =
+            Math.sin(clock.elapsedTime * 5 + index) * 1.8;
+
           child.material.emissiveIntensity =
             1.5 +
-            Math.sin(
-              clock.elapsedTime * 2 + index
-            ) *
-              0.8;
+            normalPulse +
+            celebrationPulse * amount;
         }
       }
     );
@@ -393,13 +520,13 @@ function FestiveLights() {
       {Array.from({ length: 35 }, (_, index) => {
         const angle = index * 0.8;
         const height = 0.8 + index * 0.11;
+
         const radius = Math.max(
           0.2,
           1.5 - index * 0.035
         );
 
-        const color =
-          colors[index % colors.length];
+        const color = colors[index % colors.length];
 
         return (
           <mesh
@@ -470,14 +597,16 @@ function World({
 
       <CameraAnimation celebrated={celebrated} />
 
+      <CelebrationAtmosphere celebrated={celebrated} />
+
       <Stars
         radius={70}
         depth={40}
-        count={1200}
-        factor={3}
+        count={celebrated ? 1800 : 1200}
+        factor={celebrated ? 4 : 3}
         saturation={0}
         fade
-        speed={0.5}
+        speed={celebrated ? 1.5 : 0.5}
       />
 
       <Moon />
@@ -488,7 +617,7 @@ function World({
 
       <ChristmasForest />
 
-      {/* Main Christmas Tree */}
+      {/* Main Christmas Tree - Original Model */}
 
       <AnimatedModel
         path={`${BASE_PATH}/environment/christmas-tree.glb`}
@@ -497,9 +626,9 @@ function World({
         movement="none"
       />
 
-      <FestiveLights />
+      <FestiveLights celebrated={celebrated} />
 
-      {/* Santa Claus */}
+      {/* Santa Claus - Original Model */}
 
       <AnimatedModel
         path={`${BASE_PATH}/characters/santa.glb`}
@@ -512,7 +641,7 @@ function World({
         speed={0.9}
       />
 
-      {/* Reindeer */}
+      {/* Reindeer - Original Model */}
 
       <AnimatedModel
         path={`${BASE_PATH}/characters/reindeer.glb`}
@@ -525,7 +654,7 @@ function World({
         speed={0.8}
       />
 
-      {/* Snowman */}
+      {/* Snowman - Original Model */}
 
       <AnimatedModel
         path={`${BASE_PATH}/characters/snowman.glb`}
@@ -540,12 +669,16 @@ function World({
 
       <DecorativeGifts />
 
+      {/* Snowfall */}
+
       <Snowfall3D
-        count={500}
+        count={celebrated ? 850 : 500}
         area={35}
         height={18}
-        speed={1.2}
+        speed={celebrated ? 2 : 1.2}
       />
+
+      {/* Normal Magical Sparkles */}
 
       <Sparkles
         count={80}
@@ -557,14 +690,46 @@ function World({
         opacity={0.75}
       />
 
+      {/* Celebration Sparkle Explosion */}
+
       {celebrated && (
-        <MagicParticles
-          count={250}
-          radius={5}
-          height={7}
-          color="#FFD700"
-          position={[0, 0, 1]}
-        />
+        <>
+          <Sparkles
+            count={250}
+            scale={[16, 11, 12]}
+            position={[0, 3, 0]}
+            size={5}
+            speed={1.8}
+            color="#FFD76A"
+            opacity={1}
+          />
+
+          <Sparkles
+            count={160}
+            scale={[13, 9, 10]}
+            position={[0, 4, -2]}
+            size={4}
+            speed={1.2}
+            color="#8BD8FF"
+            opacity={0.9}
+          />
+
+          <MagicParticles
+            count={250}
+            radius={5}
+            height={7}
+            color="#FFD700"
+            position={[0, 0, 1]}
+          />
+
+          <MagicParticles
+            count={120}
+            radius={7}
+            height={9}
+            color="#8BD8FF"
+            position={[0, 1, -1]}
+          />
+        </>
       )}
 
       <ContactShadows
@@ -588,7 +753,6 @@ function LoadingScreen() {
   return (
     <Html center>
       <div className="w-64 rounded-2xl border border-[#D4AF37]/50 bg-[#07172F]/90 p-6 text-center text-white shadow-2xl">
-
         <div className="mb-4 animate-bounce text-5xl">
           🎄
         </div>
@@ -602,11 +766,8 @@ function LoadingScreen() {
         </p>
 
         <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-white/10">
-
           <div className="h-full w-2/3 animate-pulse rounded-full bg-[#D4AF37]" />
-
         </div>
-
       </div>
     </Html>
   );

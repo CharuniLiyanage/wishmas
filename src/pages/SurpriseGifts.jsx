@@ -348,7 +348,7 @@ export default function SurpriseGifts() {
           className="absolute inset-0 h-full w-full object-cover"
         />
 
-        <div className="absolute inset-0 bg-gradient-to-b from-[#031B14]/75 via-[#031B14]/65 to-[#104426]/95" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#031B14]/5 via-[#031B14]/65 to-[#104426]/95" />
 
         {/* Falling snow */}
 

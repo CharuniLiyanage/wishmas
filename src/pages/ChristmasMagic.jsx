@@ -186,7 +186,7 @@ export default function ChristmasMagic() {
           className="absolute inset-0 h-full w-full object-cover"
         />
 
-        <div className="absolute inset-0 bg-[#031B14]/75" />
+        <div className="absolute inset-0 bg-[#031B14]/15" />
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}

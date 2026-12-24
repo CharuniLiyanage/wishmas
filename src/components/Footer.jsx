@@ -233,29 +233,54 @@ export default function Footer() {
 
         </div>
 
+        
         {/* Bottom Copyright Bar */}
 
         <div className="flex flex-col items-center justify-between gap-4 border-t border-[#D4AF37]/20 py-6 sm:flex-row">
 
-          <p className="text-center text-xs text-white/60">
-            © 2026 Wishmas. All rights reserved.
-          </p>
+          <div className="flex flex-col items-center gap-2 sm:items-start">
+            <p className="text-center text-xs text-white/60">
+              © 2026 Wishmas. All rights reserved.
+            </p>
 
-          <motion.button
-            type="button"
-            onClick={scrollToTop}
-            whileHover={{ y: -3 }}
-            whileTap={{ scale: 0.95 }}
-            className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/50 px-4 py-2 text-xs font-medium text-[#FFE9A7] transition-colors hover:bg-white/10"
-          >
+            <p className="text-xs text-white/60">
+              Designed & Developed by{" "}
+              <a
+                href="https://charuniliyanage.github.io/charuni-portfolio/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#FFE9A7] transition-colors hover:text-white"
+              >
+                Charuni Hansika
+              </a>
+            </p>
+          </div>
 
-            Back to top
+          <div className="flex items-center gap-4">
+            <a
+              href="https://www.linkedin.com/in/charuni-hansika/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Visit Charuni Hansika on LinkedIn"
+              className="text-white/60 transition-colors hover:text-[#FFE9A7]"
+            >
+              <span className="text-xs font-semibold">LinkedIn ↗</span>
+            </a>
 
-            <ArrowUp size={15} />
-
-          </motion.button>
+            <motion.button
+              type="button"
+              onClick={scrollToTop}
+              whileHover={{ y: -3 }}
+              whileTap={{ scale: 0.95 }}
+              className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/50 px-4 py-2 text-xs font-medium text-[#FFE9A7] transition-colors hover:bg-white/10"
+            >
+              Back to top
+              <ArrowUp size={15} />
+            </motion.button>
+          </div>
 
         </div>
+
 
       </div>
 
