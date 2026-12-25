@@ -3,7 +3,10 @@ import {
   HashRouter,
   Routes,
   Route,
+  useLocation,
 } from "react-router-dom";
+
+import { useEffect } from "react";
 
 import Layout from "./layouts/Layout";
 
@@ -17,11 +20,28 @@ import ChristmasSurprise from "./pages/ChristmasSurprise";
 import About from "./pages/About";
 import NotFound from "./pages/NotFound";
 
+// Track React Router page changes with GoatCounter
+function GoatCounterTracker() {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (window.goatcounter?.count) {
+      window.goatcounter.count({
+        path: location.pathname + location.search,
+        title: document.title,
+      });
+    }
+  }, [location.pathname, location.search]);
+
+  return null;
+}
+
 export default function App() {
   return (
     <HashRouter>
-      <Routes>
+      <GoatCounterTracker />
 
+      <Routes>
         {/* Full-screen Christmas Surprise */}
 
         <Route
@@ -71,7 +91,6 @@ export default function App() {
           />
 
         </Route>
-
       </Routes>
     </HashRouter>
   );

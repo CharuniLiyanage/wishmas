@@ -5,13 +5,17 @@ import {
   Sparkles,
   ArrowDown,
   ArrowRight,
+  Users,
 } from "lucide-react";
 
 import Countdown from "../components/Countdown";
 import assetPath from "../utils/assetPath";
 import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
 
 const MotionLink = motion.create(Link);
+
+const INITIAL_VISITORS = 10;
 
 const features = [
   {
@@ -44,6 +48,38 @@ const features = [
 ];
 
 export default function Home() {
+  const [visitorCount, setVisitorCount] = useState(INITIAL_VISITORS);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const fetchVisitorCount = async () => {
+      try {
+        const response = await fetch(
+          "https://wishmas.goatcounter.com/counter/TOTAL.json"
+        );
+
+        if (!response.ok) return;
+
+        const data = await response.json();
+
+        const total = Number(data.count);
+
+        if (!cancelled && Number.isFinite(total)) {
+          setVisitorCount(INITIAL_VISITORS + total);
+        }
+      } catch (error) {
+        console.error("Unable to load visitor count:", error);
+      }
+    };
+
+    fetchVisitorCount();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const scrollToActivities = () => {
     document
       .getElementById("activities")
@@ -61,10 +97,8 @@ export default function Home() {
           backgroundImage: `url("${assetPath("images/christmas-hero.png")}")`,
         }}
       >
-        {/* Background Overlay */}
         <div className="absolute inset-0 bg-black/0" />
 
-        {/* Animated Snowfall */}
         <div
           className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
           aria-hidden="true"
@@ -77,10 +111,7 @@ export default function Home() {
                 left: `${(index * 37) % 100}%`,
                 fontSize: `${8 + (index % 5) * 3}px`,
               }}
-              initial={{
-                y: "-10vh",
-                opacity: 0,
-              }}
+              initial={{ y: "-10vh", opacity: 0 }}
               animate={{
                 y: "110vh",
                 opacity: [0, 0.9, 0.7, 0],
@@ -97,7 +128,6 @@ export default function Home() {
           ))}
         </div>
 
-        {/* Christmas Countdown - Top Right */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -107,7 +137,6 @@ export default function Home() {
           <Countdown />
         </motion.div>
 
-        {/* Hero Content */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -122,9 +151,7 @@ export default function Home() {
 
           <h1
             className="font-heading text-[clamp(3.5rem,8vw,8rem)] font-bold leading-tight text-white"
-            style={{
-              textShadow: "0 5px 20px rgba(0,0,0,0.45)",
-            }}
+            style={{ textShadow: "0 5px 20px rgba(0,0,0,0.45)" }}
           >
             Wishmas
           </h1>
@@ -158,7 +185,6 @@ export default function Home() {
         id="activities"
         className="relative scroll-mt-20 overflow-hidden bg-[#FFF5E1] px-5 py-20"
       >
-        {/* Background Decorations */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute left-4 top-12 text-8xl opacity-10"
@@ -175,9 +201,7 @@ export default function Home() {
 
         <div className="relative mx-auto max-w-7xl">
 
-          {/* Section Heading */}
           <div className="mb-14 text-center">
-
             <motion.div
               animate={{ y: [0, -8, 0] }}
               transition={{
@@ -208,12 +232,9 @@ export default function Home() {
               <span>✦ ❄ ✦</span>
               <span className="h-px w-16 bg-[#C41E3A]/40" />
             </div>
-
           </div>
 
-          {/* Featured Christmas Magic */}
           <div className="mb-14 grid overflow-hidden rounded-[28px] border-2 border-[#D4AF37] bg-[#07172F] text-white shadow-xl md:grid-cols-2">
-
             <div
               className="relative flex min-h-[260px] items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_center,#31576B,#07172F_75%)]"
               aria-hidden="true"
@@ -242,7 +263,6 @@ export default function Home() {
                 <div className="text-7xl drop-shadow-xl sm:text-8xl">
                   🎄
                 </div>
-
                 <div className="mt-2 flex items-center justify-center gap-4 text-5xl sm:text-6xl">
                   🎅 🎁 ⛄
                 </div>
@@ -250,7 +270,6 @@ export default function Home() {
             </div>
 
             <div className="flex flex-col items-start justify-center p-7 md:p-10">
-
               <span className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/50 bg-[#D4AF37]/10 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#FFE9A7]">
                 <Sparkles size={15} />
                 Featured Experience
@@ -278,7 +297,6 @@ export default function Home() {
                 Create a Christmas Surprise
                 <ArrowRight size={18} className="shrink-0" />
               </MotionLink>
-
             </div>
           </div>
 
@@ -286,9 +304,7 @@ export default function Home() {
             More Christmas Fun
           </h3>
 
-          {/* Christmas Activity Cards */}
           <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-
             {features.map((feature, index) => (
               <MotionLink
                 key={feature.title}
@@ -303,7 +319,6 @@ export default function Home() {
                   background: `radial-gradient(circle at top, ${feature.color}, ${feature.color} 40%, #000000 180%)`,
                 }}
               >
-                {/* Decorative Snowflakes */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute left-4 top-5 text-3xl text-white/20"
@@ -325,46 +340,37 @@ export default function Home() {
                   {feature.decoration}
                 </div>
 
-                {/* Golden Inner Border */}
                 <div className="pointer-events-none absolute inset-2 rounded-[19px] border border-[#FFD700]/25" />
 
-                {/* Christmas Illustration */}
                 <motion.div
                   whileHover={{ rotate: [0, -8, 8, 0] }}
                   className="relative mb-5 flex h-24 w-24 items-center justify-center rounded-full border border-white/20 bg-white/10 text-6xl shadow-inner"
                 >
                   <div className="absolute inset-0 rounded-full bg-yellow-300/10 blur-xl" />
-
                   <span className="relative drop-shadow-lg">
                     {feature.emoji}
                   </span>
                 </motion.div>
 
-                {/* Card Title */}
                 <h3 className="relative font-heading text-2xl font-bold text-[#FFF5E1] md:text-3xl">
                   {feature.title}
                 </h3>
 
-                {/* Card Description */}
                 <p className="relative mt-4 max-w-xs font-body text-sm leading-relaxed text-white/85">
                   {feature.description}
                 </p>
 
-                {/* Card Button */}
                 <div className="relative mt-auto pt-6">
                   <span className="inline-flex items-center gap-2 rounded-full bg-[#FFF5E1] px-5 py-3 font-body text-sm font-semibold text-[#165B33] shadow-md transition-colors group-hover:bg-[#FFE9A7]">
                     {feature.button}
-
                     <ArrowRight
                       size={17}
                       className="transition-transform group-hover:translate-x-1"
                     />
                   </span>
                 </div>
-
               </MotionLink>
             ))}
-
           </div>
         </div>
       </section>
@@ -372,11 +378,8 @@ export default function Home() {
       {/* ================= CHRISTMAS MESSAGE SECTION ================= */}
 
       <section className="relative overflow-hidden bg-[#C41E3A] px-5 py-20 text-center text-white">
-
-        {/* Background Glow */}
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,#ffffff15,transparent_70%)]" />
 
-        {/* Animated Snowflakes */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -405,7 +408,6 @@ export default function Home() {
           ))}
         </div>
 
-        {/* Christmas Tree Decoration */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute bottom-0 left-5 hidden text-[130px] opacity-70 lg:block"
@@ -413,7 +415,6 @@ export default function Home() {
           🎄
         </div>
 
-        {/* Snowman Decoration */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute bottom-0 right-5 hidden text-[130px] opacity-70 lg:block"
@@ -421,7 +422,6 @@ export default function Home() {
           ⛄
         </div>
 
-        {/* Main Christmas Message */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -429,7 +429,6 @@ export default function Home() {
           transition={{ duration: 0.8 }}
           className="relative z-10 mx-auto max-w-4xl"
         >
-
           <div className="mb-6 flex justify-center gap-4 text-4xl md:text-5xl">
             <span>🎄</span>
             <span>🎅</span>
@@ -473,7 +472,43 @@ export default function Home() {
           <p className="mt-6 font-heading text-3xl font-semibold text-[#FFE9A7] md:text-4xl">
             Merry Christmas!
           </p>
+        </motion.div>
+      </section>
 
+      {/* ================= VISITOR COUNTER ================= */}
+
+      <section className="relative overflow-hidden bg-[#FFF5E1] px-5 py-12">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="mx-auto flex max-w-md flex-col items-center rounded-3xl border border-[#D4AF37]/50 bg-white px-8 py-8 text-center shadow-lg"
+        >
+          <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-[#165B33]/10 text-[#165B33]">
+            <Users size={28} />
+          </div>
+
+          <p className="font-body text-xs font-semibold uppercase tracking-[0.25em] text-[#C41E3A]">
+            Our Christmas Visitors
+          </p>
+
+          <motion.p
+            key={visitorCount}
+            initial={{ opacity: 0.5, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mt-2 font-heading text-5xl font-bold tabular-nums text-[#165B33]"
+          >
+            {visitorCount.toLocaleString()}
+          </motion.p>
+
+          <p className="mt-2 font-body text-sm text-gray-600">
+            Thank you for being part of the Wishmas magic!
+          </p>
+
+          <div className="mt-4 text-2xl">
+            🎄 ✨ 🎁
+          </div>
         </motion.div>
       </section>
 
