@@ -62,7 +62,7 @@ export default function Home() {
         }}
       >
         {/* Background Overlay */}
-        <div className="absolute inset-0 bg-black/40" />
+        <div className="absolute inset-0 bg-black/0" />
 
         {/* Animated Snowfall */}
         <div
